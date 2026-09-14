@@ -229,6 +229,16 @@ import {
       requiresAuth: false,
       showInDemo: true,
     },
+
+    SAHIL_WEBSITE: {
+      id: 'sahil-website',
+      name: "Sahil's Website",
+      category: 'Test',
+      icon: Brain,
+      actionText: 'Open Website',
+      requiresAuth: true,
+      showInDemo: false,
+    },
   };
   
   /**
@@ -272,6 +282,9 @@ import {
     ],
     'Replicate Me': [
       TOOLS.REPLICATE_ME,
+    ],
+    'Test':[
+      TOOLS.SAHIL_WEBSITE,
     ],
   };
   

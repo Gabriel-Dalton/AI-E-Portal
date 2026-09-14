@@ -39,6 +39,7 @@ import {
   PDFExtractionTool,
   ClassificationModel,
   ReplicateMe,
+  SahilWebsite,
 } from '../pages/tools';
 import { useComponentStyles } from '../styles/hooks/useComponentStyles';
 
@@ -77,6 +78,14 @@ export default function Dashboard({ onLogout, onLogin }) {
       // Try to match param to a known tool
       const tool = getToolByName(view);
       if (view && tool) {
+        // Block direct URL access to tools that explicitly require authentication
+        if (tool.requiresAuth === true && !isAuth) {
+          setSelectedTool('');
+          updateURLParams({});
+          onLogin();
+          return;
+        }
+
         // If the tool is valid, update the selected tool in state
         setSelectedTool(view);
       } else {
@@ -84,7 +93,7 @@ export default function Dashboard({ onLogout, onLogin }) {
         updateURLParams({});
       }
     }
-  }, [searchParams]);
+  }, [searchParams, isAuth, onLogin]);
 
   // Check if the tool should be disabled
   const isToolDisabled = (toolName) => {
@@ -166,6 +175,7 @@ export default function Dashboard({ onLogout, onLogin }) {
     'Web Scraper' : WebScraper,
     'Classification Model' : ClassificationModel,
     'Replicate Me': ReplicateMe,
+    "Sahil's Website": SahilWebsite,
   };
 
   const getToolComponent = (toolName) => {
