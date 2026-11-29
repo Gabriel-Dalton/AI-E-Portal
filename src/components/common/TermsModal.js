@@ -67,7 +67,7 @@ function TermsModal({
         </Typography>
         {!disableCloseButton && (
           <IconButton
-            aria-label="close"
+            aria-label={t.closeButton}
             onClick={onClose}
             sx={{
               position: 'absolute',

@@ -56,6 +56,7 @@ export const en = {
       title: "OCDS E-AI Hub"
     },
     userMenu: {
+      openMenu: "Open menu",
       profile: "Profile",
       account: "My account",
       addAccount: "Add another account",
@@ -119,6 +120,7 @@ export const en = {
       title: "BIPD Hub-IA-É"
     },
     userMenu: {
+      openMenu: "Ouvrir le menu",
       profile: "Profil",
       account: "Mon compte",
       addAccount: "Ajouter un autre compte",

@@ -73,7 +73,7 @@ export default function OptionsMenu({ onLogout, onLogin, user }) {
   return (
     <React.Fragment>
       <MenuButton
-        aria-label="Open menu"
+        aria-label={menuTranslations.openMenu}
         onClick={
           handleClick                
         }
